@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliothèque</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bibliothèque">
+<meta name="theme-color" content="#2f5fc4">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1c1b19;--soft:#6b675f;--line:#d9d4c8;--blue:#1f4e9c;--red:#b3261e;--mute:#b8b8b8;--belt:#f3c537;--card:#eef2fb;--ok:#1d6b33;--col:#2f5fc4}
+@media(prefers-color-scheme:dark){:root{--bg:#10162a;--ink:#f4f1ea;--soft:#b9b4aa;--line:#2e3756;--blue:#8fb4ff;--red:#ff8f86;--mute:#69708a;--card:#18203a;--ok:#8fe0a4}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 'Andika',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{text-wrap:balance}a{color:inherit}
+:focus-visible{outline:3px solid var(--belt);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--col);color:#fff}
+.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.star{width:30px;height:30px;flex:none}.star path{fill:transparent;stroke:#fff;stroke-width:2}.star.on path{fill:var(--belt);stroke:var(--belt)}
+.stars{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#info{padding-top:10px;padding-bottom:20px;margin-top:0;font-size:16px;color:var(--soft)}
+#entree{max-width:460px;margin:0 auto;padding:14vh 22px 40px;text-align:center}
+#entree h1{font:600 38px/1.1 'Fredoka',sans-serif;margin:18px 0 10px}#entree img{width:110px;height:110px;border-radius:24px}
+#entree label{display:block;margin:22px 0 8px}#entree input{width:100%;min-height:58px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:20px 'Andika',sans-serif;padding:8px 16px;text-align:center}
+#entree button{width:100%;min-height:60px;margin-top:14px;border:0;border-radius:18px;background:var(--belt);color:#1c1b19;font:600 24px 'Fredoka',sans-serif}#entree p[role=alert]{color:var(--red);min-height:27px}
+.accueil{padding-block:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap}
+.accueil>div:first-child{flex:1 1 300px}.accueil .retour{margin:0 0 12px}
+.tome{margin:28px 0 0;font:600 clamp(24px,3.4vw,34px)/1.15 'Fredoka',sans-serif}
+.tome+.etagere{padding-top:18px}
+.autres{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:20px;padding-block:18px 48px}
+.volume{display:flex;background:var(--c);color:#fff;text-decoration:none;border-radius:10px 22px 22px 10px;overflow:hidden;box-shadow:inset 7px 0 0 rgb(0 0 0/.18),0 8px 22px rgb(20 30 60/.2)}
+.volume .g{flex:none;width:44%;max-width:200px;display:grid;grid-template-columns:1fr 1fr;align-self:center}.volume img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.volume .t{padding:16px 20px;align-self:center}.volume h3{margin:0 0 8px;font:600 clamp(22px,3vw,28px)/1.12 'Fredoka',sans-serif}.volume p{margin:0;font-size:16px;line-height:1.4}
+.accueil h1{margin:0;font:600 clamp(32px,5vw,50px)/1.05 'Fredoka',sans-serif}
+.total{display:flex;align-items:center;gap:10px;font:600 26px 'Fredoka',sans-serif}.total .star{width:38px;height:38px}
+.etagere{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:24px;padding-block:28px 48px}
+.livre{display:flex;flex-direction:column;background:var(--c);color:#fff;text-decoration:none;border-radius:10px 22px 22px 10px;overflow:hidden;box-shadow:inset 7px 0 0 rgb(0 0 0/.18),0 8px 22px rgb(20 30 60/.2)}
+.livre img,.livre .vide{width:100%;aspect-ratio:1;object-fit:cover;display:block}.livre .vide{display:grid;place-items:center;padding:20px;text-align:center;font:500 18px 'Fredoka',sans-serif;background:rgb(255 255 255/.14)}
+.livre .t{padding:14px 16px 16px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.livre h2{margin:0;font:600 25px/1.12 'Fredoka',sans-serif}
+.livre p{margin:0;font-size:16px;line-height:1.35}
+.livre .stars{margin-top:auto;padding-top:6px;gap:4px}.livre .star{width:24px;height:24px}
+.livre:active{transform:scale(.985)}
+.livre.une{grid-column:1/-1;flex-direction:row}
+.une img,.une .vide{width:min(46%,430px)}.une .t{justify-content:center;padding:24px clamp(20px,4vw,48px);gap:12px}
+.une h2{font-size:clamp(32px,5vw,54px)}.une p{font-size:20px}.une .stars{margin:0}.une .star{width:36px;height:36px}
+.ouvrir{align-self:flex-start;background:var(--belt);color:#1c1b19;border-radius:16px;padding:12px 26px;font:600 23px 'Fredoka',sans-serif;margin-top:8px}
+@media(max-width:620px){.etagere{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.livre .t{padding:12px 10px 14px 17px}.livre h2{font-size:20px}.livre p{font-size:15px}.livre .star{width:17px;height:17px}.livre.une{flex-direction:column}.une img,.une .vide{width:100%}.une .t{padding:18px 18px 22px 25px}.une h2{font-size:32px}.une .star{width:32px;height:32px}}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 6px;padding:4px 16px;border-radius:22px;background:rgb(255 255 255/.18);color:#fff;text-decoration:none;font:500 17px 'Fredoka',sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.top h1{margin:0;font:600 clamp(28px,4vw,40px)/1.05 'Fredoka',sans-serif}.top h1 .mu{color:rgb(255 255 255/.6)}
+.sub{font-size:16px}
+nav{display:flex;gap:6px;margin-top:16px;overflow-x:auto}
+nav a{flex:none;min-height:48px;padding:10px 18px 8px;border-radius:14px 14px 0 0;color:#fff;text-decoration:none;font:500 19px 'Fredoka',sans-serif;background:rgb(255 255 255/.16);display:flex;align-items:center;gap:6px}
+nav a:focus-visible{outline-offset:-4px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}nav .ok{color:var(--belt);font-size:16px}
+#page{padding-block:clamp(18px,3vw,36px) 40px}
+.day{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,40px);align-items:start}
+.pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;display:block;box-shadow:0 10px 30px rgb(20 30 60/.18)}
+.todo{aspect-ratio:1;border:4px dashed var(--soft);border-radius:22px;background:var(--card);display:grid;place-items:center;text-align:center;padding:24px;font:500 20px 'Fredoka',sans-serif;color:var(--soft)}
+.ep{font:500 16px 'Fredoka',sans-serif;color:var(--soft);margin:0 0 4px}
+#page h2{margin:0 0 14px;font:600 clamp(30px,3.6vw,44px)/1.1 'Andika',sans-serif}
+#page h3{font:500 20px 'Fredoka',sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+h3 i{font-style:normal;flex:none;width:30px;height:30px;border:2px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:16px}
+.mots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.mot{min-height:58px;border:1.5px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,2.4vw,30px);padding:4px 6px;text-align:center;line-height:1.1}
+.mot>span,.tile>span{flex:none}.mot b{font-size:max(22px,.78em)}
+.s1{color:var(--blue)}.s2{color:var(--red)}.mu{color:var(--mute)}
+.histoire p{margin:0;padding:8px 0;border-bottom:1.5px dotted var(--line);font-size:clamp(26px,2.4vw,28px);line-height:1.45}
+.lu{margin:26px 0 0;width:100%;min-height:64px;border:0;border-radius:18px;background:var(--belt);color:#1c1b19;font:600 26px 'Fredoka',sans-serif;cursor:pointer}
+.lu.done{background:#dff3e2;color:#1d6b33}
+.bravo{text-align:center;font:600 22px 'Fredoka',sans-serif;color:var(--blue);min-height:34px;margin-top:10px}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}.pop{display:inline-block;animation:pop .5s ease-out}
+.adulte{margin-top:34px;background:var(--card);border-radius:20px;padding:20px 22px}.adulte h3{color:var(--soft)}
+.adulte ol{margin:0 0 12px;padding-left:24px;font-size:20px}.adulte li{margin:6px 0}.rep{display:block;color:var(--ok);font-size:17px}
+.btn{min-height:48px;padding:8px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 18px 'Fredoka',sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.semaine{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:18px;font-size:16px}
+.semaine .l{font:500 15px 'Fredoka',sans-serif;color:var(--soft)}
+.chip{display:inline-block;border:1.5px solid var(--line);border-radius:10px;padding:1px 9px;margin:2px;font-weight:700;background:var(--bg)}.chip.new{border:2.5px solid var(--ink)}
+.steps{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+.step{min-height:48px;padding:6px 16px;border-radius:24px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 18px 'Fredoka',sans-serif;cursor:pointer}
+.step[aria-current=step]{border-color:var(--col);background:var(--col);color:#fff}.step .s{color:#d39d00}.step[aria-current=step] .s{color:var(--belt)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.tiles.m{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tile{min-height:66px;border:1.5px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,3vw,34px);padding:4px 6px;text-align:center}.m .tile{font-size:clamp(22px,2.6vw,30px)}
+@media(max-width:860px){.day{grid-template-columns:minmax(0,1fr)}.pic{max-width:420px;margin:0 auto;width:100%}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.m{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.mots,.tiles.m{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}nav a{padding-inline:13px}}
+</style>
+</head>
+<body>
+<form id="entree" hidden><img src="icone.png" alt=""><h1>Bibliothèque</h1><label for="code">Le code de la famille</label><input id="code" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="ouvrir">Ouvrir</button><p role="alert" id="refus"></p></form>
+<div id="biblio" hidden>
+<header><div class="in accueil"><div><a class="retour" id="versaccueil" href="#accueil" hidden>← Toute la bibliothèque</a><h1 id="nom"></h1></div><div class="total" id="total" role="img"></div></div></header>
+<main class="in"><h2 class="tome" id="tome"></h2><section class="etagere" id="etagere" aria-label="Les histoires"></section>
+<div id="blocautres" hidden><h2 class="tome">Mes autres livres</h2><section class="autres" id="autres"></section></div></main>
+</div>
+<div id="lecture" hidden>
+<header><div class="in"><a class="retour" id="versetagere">← Toutes les histoires</a>
+<div class="top"><div><h1 id="titre"></h1><div class="sub" id="sub"></div></div><div class="stars" id="etoiles" role="img"></div></div>
+<nav id="jours" aria-label="Jours"></nav></div></header>
+<main class="in" id="page"></main>
+</div>
+<p class="in" id="info" role="status" hidden></p>
+<script>
+{
+const $=i=>document.getElementById(i);
+const dire=t=>{$('info').textContent=t;$('info').hidden=!t};
+const mem={lire(k){try{return localStorage.getItem(k)}catch(e){return null}},ecrire(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},oublier(k){try{localStorage.removeItem(k)}catch(e){}}};
+const de64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),en64=u=>btoa(String.fromCharCode(...u));
+
+/* Déchiffrement : la clé des histoires est elle-même chiffrée par le code familial */
+let cle=null,C=null;
+const importer=u=>crypto.subtle.importKey('raw',u,'AES-GCM',false,['decrypt']);
+const ouvrir=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
+async function fichier(n,frais){
+  const r=await fetch('donnees/'+n,{cache:frais?'no-cache':'default'});if(!r.ok)throw new Error('réseau '+r.status);
+  return new Uint8Array(await r.arrayBuffer());
+}
+const json=async(n,frais)=>JSON.parse(new TextDecoder().decode(await ouvrir(cle,await fichier(n,frais))));
+const simple=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+async function deverrouiller(code){
+  const v=JSON.parse(new TextDecoder().decode(await fichier('verrou.json',true)));
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(simple(code)),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:de64(v.sel),iterations:v.tours},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new Uint8Array(await ouvrir(k,de64(v.cle)));
+}
+$('entree').addEventListener('submit',async e=>{
+  e.preventDefault();$('refus').textContent='';$('ouvrir').disabled=true;$('ouvrir').textContent='Un instant…';
+  try{const u=await deverrouiller($('code').value);mem.ecrire('bibli-cle',en64(u));cle=await importer(u);$('code').value='';await demarrer()}
+  catch(x){$('refus').textContent=x.name==='OperationError'?'Ce n’est pas le bon code.':'Pas de connexion. Réessayez dans un instant.'}
+  $('ouvrir').disabled=false;$('ouvrir').textContent='Ouvrir';
+});
+
+const svg=on=>`<svg class="star${on?' on':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>`;
+const pl=n=>n+' étoile'+(n>1?'s':'');
+/* Étoiles : gardées sur l'appareil ; celles d'avant le site sont reprises une seule fois */
+let acquis=new Set();
+const cleE=(h,k)=>h+'--'+k,a=(h,k)=>acquis.has(cleE(h,k)),nb=m=>m.cles.filter(k=>a(m.id,k)).length;
+const garder=()=>{if(!mem.ecrire('bibli-etoiles',JSON.stringify([...acquis])))dire('Cet appareil refuse d’enregistrer les étoiles (navigation privée ?).')};
+function marquer(h,k,v){const c=cleE(h,k);v?acquis.add(c):acquis.delete(c);garder()}
+
+/* Livres : le tome en cours dépend de la date du jour */
+const jour=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MOIS='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
+const clair=d=>{const [y,m,j]=d.split('-');return (j==='01'?'1er':+j)+' '+MOIS[m-1]+' '+y};
+const dedans=l=>C.histoires.filter(m=>l.debut<=m.date&&m.date<=l.fin);
+const enCours=()=>{const t=jour(),P=C.livres.filter(l=>dedans(l).length&&dedans(l).some(m=>m.date<=t));return P[P.length-1]||C.livres[0]};
+const livreDe=m=>C.livres.find(l=>l.debut<=m.date&&m.date<=l.fin);
+let etag=null;
+function etagere(L){
+  const accueil=L===enCours(),H=dedans(L),t=jour(),une=accueil?H.find(m=>m.date<=t):null;etag=L;
+  $('nom').textContent=accueil?C.nom:L.titre;$('tome').textContent=L.titre;$('tome').hidden=!accueil;$('versaccueil').hidden=accueil;
+  document.documentElement.style.setProperty('--col',L.col);
+  const carte=m=>`<a class="livre${m===une?' une':''}" href="#${m.id}" style="--c:${m.col}">${m.mini?`<img src="${m.mini}" alt="" decoding="async">`:'<div class="vide">Illustration bientôt</div>'}<div class="t"><h2>${m.nom}</h2><p>${m.quand}</p><div class="stars" role="img" data-h="${m.id}"></div>${m===une?'<span class="ouvrir">Je lis !</span>':''}</div></a>`;
+  $('etagere').innerHTML=[...(une?[une]:[]),...H.filter(m=>m!==une)].map(carte).join('');
+  const A=accueil?C.livres.filter(l=>l!==L&&dedans(l).length).reverse():[];$('blocautres').hidden=!A.length;
+  $('autres').innerHTML=A.map(l=>{const X=dedans(l);return `<a class="volume" href="#livre-${l.cle}" style="--c:${l.col}"><div class="g">${X.filter(m=>m.mini).slice(-4).map(m=>`<img src="${m.mini}" alt="">`).join('')}</div><div class="t"><h3>${l.titre}</h3><p>${X.length} histoire${X.length>1?'s':''}</p><p>${X.length>1?`Du ${clair(X[X.length-1].date)} au ${clair(X[0].date)}`:X[0].quand}</p></div></a>`}).join('');
+}
+
+const corps={},etape={};
+let H=null,J=0,vue='',defile={};
+const lien=(m,x)=>'#'+m.id+'--'+x.id;
+const clesJour=(m,x)=>m.we?[0,1,2].map(s=>x.id+'-'+s):[x.id];
+function majEtoiles(){
+  const t=C.histoires.reduce((n,m)=>n+nb(m),0);
+  $('total').innerHTML=svg(true)+t;$('total').setAttribute('aria-label',pl(t)+' en tout');
+  document.querySelectorAll('[data-h]').forEach(e=>{const m=C.histoires.find(x=>x.id===e.dataset.h);e.innerHTML=m.cles.map(k=>svg(a(m.id,k))).join('');e.setAttribute('aria-label',pl(nb(m))+' sur '+m.cles.length)});
+  if(!H)return;
+  $('etoiles').innerHTML=H.cles.map(k=>svg(a(H.id,k))).join('');$('etoiles').setAttribute('aria-label',pl(nb(H))+' sur '+H.cles.length);
+  const js=corps[H.id].jours;
+  $('jours').innerHTML=js.map((x,k)=>{const n=clesJour(H,x).filter(c=>a(H.id,c)).length;return `<a href="${lien(H,x)}"${k===J?' aria-current="page"':''}>${x.jour}${n?`<span class="ok" aria-label="${pl(n)}">${'★'.repeat(n)}</span>`:''}</a>`}).join('');
+  const b=$('lu');if(b){const on=a(H.id,b.dataset.k),s=+b.dataset.s;b.classList.toggle('done',on);b.textContent=!on?'J’ai lu\u202f!':H.we?'★ C’est lu'+(s<2?' : étape suivante →':''):'★ J’ai lu cette histoire'}
+  document.querySelectorAll('.step').forEach(b=>{b.querySelector('.s').textContent=a(H.id,js[J].id+'-'+b.dataset.s)?' ★':''});
+}
+const BTN=(k,s)=>`<button class="lu" id="lu" type="button" data-k="${k}" data-s="${s}"></button><div class="bravo" id="bravo" aria-live="polite"></div>`;
+const PIC=x=>`<div class="pic">${x.img?`<img src="${x.img}" alt="${x.alt.replace(/"/g,'&quot;')}">`:'<div class="todo">L’illustration arrive bientôt</div>'}</div>`;
+const RECIT=x=>`<h2>${x.titre}</h2><div class="histoire">${x.phrases.map(p=>`<p>${p}</p>`).join('')}</div>`;
+const ADULTE=x=>`<section class="adulte" aria-label="Pour l'adulte"><h3>Pour l'adulte : je pose les questions, elle répond à voix haute</h3><ol>${x.questions.map((q,k)=>`<li>${q}<span class="rep" hidden>${x.reponses[k]}</span></li>`).join('')}</ol><button class="btn" id="rep" type="button">Voir les réponses</button></section>`;
+async function rendre(haut=true){
+  const [id,j]=location.hash.slice(1).split('--'),m=C.histoires.find(x=>x.id===id);
+  if(!vue||!H)defile[vue]=scrollY;
+  if(!m){
+    H=null;$('lecture').hidden=true;$('page').innerHTML='';$('biblio').hidden=false;
+    const L=C.livres.find(l=>'livre-'+l.cle===id&&dedans(l).length)||enCours();etagere(L);majEtoiles();
+    const v='étagère '+L.cle;scrollTo(0,vue===v?scrollY:defile[v]||0);vue=v;return;
+  }
+  if(!corps[m.id]){
+    try{dire('Un instant…');corps[m.id]=await json(m.fichier);dire('')}
+    catch(e){dire('L’histoire ne s’ouvre pas : vérifiez la connexion, puis réessayez.');if(vue.startsWith('étagère'))history.replaceState(null,'','#');return}
+    if(location.hash.slice(1).split('--')[0]!==id)return;
+  }
+  if(vue.startsWith('étagère'))defile[vue]=scrollY;
+  const c=corps[m.id],i=Math.max(0,c.jours.findIndex(x=>x.id===j)),x=c.jours[i],n=c.jours.length,L=livreDe(m);
+  H=m;J=i;vue=m.id;$('versetagere').href=L===enCours()?'#accueil':'#livre-'+L.cle;
+  $('biblio').hidden=true;$('lecture').hidden=false;document.documentElement.style.setProperty('--col',m.col);
+  $('titre').innerHTML=m.titre;$('sub').textContent=m.sub;
+  let h;
+  if(m.we){
+    const e=m.id+x.id;
+    if(!(e in etape)){const s=[0,1,2].find(s=>!a(m.id,x.id+'-'+s));etape[e]=s??2}
+    const s=etape[e],b=BTN(x.id+'-'+s,s);
+    h=`<div class="semaine">${c.semaine}</div><div class="steps" role="group" aria-label="Étapes">${['Syllabes','Mots','Histoire'].map((t,k)=>`<button class="step" type="button" data-s="${k}"${k===s?' aria-current="step"':''}>${k+1}. ${t}<span class="s"></span></button>`).join('')}</div>`+
+    [`<h3><i>1</i>Je lis les syllabes</h3><div class="tiles">${x.syl.map(y=>`<div class="tile">${y}</div>`).join('')}</div>${b}`,
+     `<h3><i>2</i>Je lis les mots</h3><div class="tiles m">${x.mots.map(y=>`<div class="tile">${y}</div>`).join('')}</div>${b}`,
+     `<h3><i>3</i>Je lis l’histoire</h3><article class="day">${PIC(x)}<div><p class="ep">${x.partie} sur ${n}</p>${RECIT(x)}${b}</div></article>${ADULTE(x)}`][s];
+  }else h=`<article class="day">${PIC(x)}<div><p class="ep">${c.mot} ${x.ep} sur ${n}</p><h3><i>1</i>Je lis les mots</h3><div class="mots">${x.mots.map(y=>`<div class="mot">${y}</div>`).join('')}</div><h3><i>2</i>Je lis l'histoire</h3>${RECIT(x)}${BTN(x.id,2)}</div></article>${ADULTE(x)}`;
+  const v=(k,t)=>c.jours[k]?`<a class="btn" href="${lien(m,c.jours[k])}">${t(c.jours[k].jour)}</a>`:'<span></span>';
+  $('page').innerHTML=h+`<div class="pager">${v(i-1,t=>'← '+t)}${v(i+1,t=>t+' →')}</div>`;
+  majEtoiles();if(haut)scrollTo(0,0);
+}
+$('page').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b||!H)return;
+  const m=H,x=corps[m.id].jours[J],e=m.id+x.id;
+  if(b.id==='rep'){const r=[...document.querySelectorAll('.rep')],v=r[0].hidden;r.forEach(y=>y.hidden=!v);b.textContent=v?'Cacher les réponses':'Voir les réponses';return}
+  if(b.classList.contains('step')){etape[e]=+b.dataset.s;rendre(false);return}
+  const k=b.dataset.k,s=+b.dataset.s,on=a(m.id,k);
+  if(m.we&&on){if(s<2){etape[e]=s+1;rendre()}return}
+  marquer(m.id,k,!on);majEtoiles();
+  const t=nb(m),N=m.cles.length;
+  $('bravo').innerHTML=on?'':`<span class="pop">★</span> Bravo ${C.prenom}&#8239;! ${t===N?(m.we?`Tu as gagné les ${N} étoiles`:'Tu as lu toute l’histoire')+'&#8239;!':pl(t)+' sur '+N}`;
+  if(m.we&&s<2)setTimeout(()=>{if(H===m&&corps[m.id].jours[J]===x&&etape[e]===s){etape[e]=s+1;rendre()}},1400);
+});
+addEventListener('hashchange',()=>{if(C)rendre()});
+addEventListener('keydown',e=>{if(!H||!C)return;const js=corps[H.id].jours,k=J+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);if(k!==J&&js[k])location.hash=lien(H,js[k])});
+/* De retour sur la page restée ouverte : prendre les nouveautés */
+let vu=0;
+document.addEventListener('visibilitychange',async()=>{
+  if(document.hidden||!cle||!C||Date.now()-vu<60000)return;vu=Date.now();
+  try{const N=await json('catalogue.bin',true);if(N.version!==C.version||etag!==enCours()){for(const m of N.histoires){const o=C.histoires.find(x=>x.id===m.id);if(o&&o.fichier!==m.fichier&&H?.id!==m.id)delete corps[m.id]}C=N;if(!H)rendre()}}catch(e){}
+});
+async function demarrer(){
+  C=await json('catalogue.bin',true);vu=Date.now();
+  try{acquis=new Set(JSON.parse(mem.lire('bibli-etoiles')||'[]'))}catch(e){}
+  if(!mem.lire('bibli-reprise')){C.etoiles.forEach(x=>acquis.add(x));garder();mem.ecrire('bibli-reprise','1')}
+  $('entree').hidden=true;document.title=C.nom;await rendre();
+}
+(async()=>{
+  if(!window.crypto?.subtle){dire('Ce navigateur est trop ancien pour ouvrir la bibliothèque.');return}
+  const k=mem.lire('bibli-cle');
+  if(k)try{cle=await importer(de64(k));await demarrer();return}
+    catch(e){if(e.name!=='OperationError'){dire('Pas de connexion. Rouvrez la page dans un instant.');return}mem.oublier('bibli-cle');cle=null}
+  $('entree').hidden=false;
+})();
+}
+</script>
+</body>
+</html>
