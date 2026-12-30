@@ -94,6 +94,21 @@ h3 i{font-style:normal;flex:none;width:30px;height:30px;border:2px solid current
 .tile{min-height:66px;border:1.5px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,3vw,34px);padding:4px 6px;text-align:center}.m .tile{font-size:clamp(22px,2.6vw,30px)}
 @media(max-width:860px){.day{grid-template-columns:minmax(0,1fr)}.pic{max-width:420px;margin:0 auto;width:100%}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.m{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.mots,.tiles.m{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}nav a{padding-inline:13px}}
+#cartedictees{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin:8px 0 48px;padding:18px 22px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;text-decoration:none}
+#cartedictees b,.dictee b.nomd{font:600 24px/1.2 'Fredoka',sans-serif}#cartedictees span,.dictee span{color:var(--soft);font-size:16px}
+#listed{padding-block:26px 48px}#dictees .in{max-width:900px}#dictees header{padding-bottom:22px}
+.dictee{display:block;padding:18px 22px;margin-bottom:16px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;text-decoration:none}.dictee b.nomd{display:block}
+.jauge{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:10px}.jauge i{display:block;height:100%;background:var(--col)}
+header .jauge{max-width:420px;background:rgb(255 255 255/.28);margin:8px 0 0}header .jauge i{background:var(--belt)}
+#listed h2{font:600 23px/1.25 'Fredoka',sans-serif;margin:28px 0 8px}#listed h2:first-child{margin-top:0}
+#listed ul.ph{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.ph li{display:grid;grid-template-columns:44px 34px minmax(0,1fr);align-items:start;gap:0 6px;padding:6px 0;border-bottom:1.5px solid var(--line)}
+.ph label{display:grid;place-items:center;width:44px;height:48px;cursor:pointer}.ph input{width:28px;height:28px;margin:0;accent-color:var(--col)}
+.ph .n{line-height:48px;text-align:center;color:var(--red);font-weight:700}
+.ph button{width:100%;min-height:48px;padding:8px 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:21px/1.45 'Andika',sans-serif;text-align:left;cursor:pointer}
+.ph button.cachee{background:var(--card);color:var(--soft);font:500 17px 'Fredoka',sans-serif}
+.ph small{grid-column:3;padding:0 10px 4px;font-size:15px;color:var(--soft)}
+#listed details{margin-top:30px;background:var(--card);border-radius:18px;padding:8px 22px}#listed summary{min-height:48px;display:flex;align-items:center;font:500 19px 'Fredoka',sans-serif;cursor:pointer}#listed details li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -101,7 +116,12 @@ h3 i{font-style:normal;flex:none;width:30px;height:30px;border:2px solid current
 <div id="biblio" hidden>
 <header><div class="in accueil"><div><a class="retour" id="versaccueil" href="#accueil" hidden>← Toute la bibliothèque</a><h1 id="nom"></h1></div><div class="total" id="total" role="img"></div></div></header>
 <main class="in"><h2 class="tome" id="tome"></h2><section class="etagere" id="etagere" aria-label="Les histoires"></section>
-<div id="blocautres" hidden><h2 class="tome">Mes autres livres</h2><section class="autres" id="autres"></section></div></main>
+<div id="blocautres" hidden><h2 class="tome">Mes autres livres</h2><section class="autres" id="autres"></section></div>
+<a id="cartedictees" href="#dictees"><b>Dictées</b><span>Pour les parents</span></a></main>
+</div>
+<div id="dictees" hidden>
+<header><div class="in"><a class="retour" id="retourd"></a><div class="top"><h1 id="titred"></h1></div><div class="sub" id="subd" aria-live="polite"></div><div class="jauge" id="jauged"><i></i></div></div></header>
+<main class="in" id="listed"></main>
 </div>
 <div id="lecture" hidden>
 <header><div class="in"><a class="retour" id="versetagere">← Toutes les histoires</a>
@@ -163,6 +183,7 @@ function etagere(L){
   const carte=m=>`<a class="livre${m===une?' une':''}" href="#${m.id}" style="--c:${m.col}">${m.mini?`<img src="${m.mini}" alt="" decoding="async">`:'<div class="vide">Illustration bientôt</div>'}<div class="t"><h2>${m.nom}</h2><p>${m.quand}</p><div class="stars" role="img" data-h="${m.id}"></div>${m===une?'<span class="ouvrir">Je lis !</span>':''}</div></a>`;
   $('etagere').innerHTML=[...(une?[une]:[]),...H.filter(m=>m!==une)].map(carte).join('');
   const A=accueil?C.livres.filter(l=>l!==L&&dedans(l).length).reverse():[];$('blocautres').hidden=!A.length;
+  $('cartedictees').hidden=!accueil;
   $('autres').innerHTML=A.map(l=>{const X=dedans(l);return `<a class="volume" href="#livre-${l.cle}" style="--c:${l.col}"><div class="g">${X.filter(m=>m.mini).slice(-4).map(m=>`<img src="${m.mini}" alt="">`).join('')}</div><div class="t"><h3>${l.titre}</h3><p>${X.length} histoire${X.length>1?'s':''}</p><p>${X.length>1?`Du ${clair(X[X.length-1].date)} au ${clair(X[0].date)}`:X[0].quand}</p></div></a>`}).join('');
 }
 
@@ -185,7 +206,59 @@ const BTN=(k,s)=>`<button class="lu" id="lu" type="button" data-k="${k}" data-s=
 const PIC=x=>`<div class="pic">${x.img?`<img src="${x.img}" alt="${x.alt.replace(/"/g,'&quot;')}">`:'<div class="todo">L’illustration arrive bientôt</div>'}</div>`;
 const RECIT=x=>`<h2>${x.titre}</h2><div class="histoire">${x.phrases.map(p=>`<p>${p}</p>`).join('')}</div>`;
 const ADULTE=x=>`<section class="adulte" aria-label="Pour l'adulte"><h3>Pour l'adulte : je pose les questions, elle répond à voix haute</h3><ol>${x.questions.map((q,k)=>`<li>${q}<span class="rep" hidden>${x.reponses[k]}</span></li>`).join('')}</ol><button class="btn" id="rep" type="button">Voir les réponses</button></section>`;
+/* Dictées (pour les parents) : phrases masquées, coches gardées sur l'appareil */
+let DI=null,diVu=0,coches={},montree='';
+const frDate=d=>d.split('-').reverse().join('/');
+const faites=d=>coches[d.id]||(coches[d.id]={...d.faites});
+const compte=d=>{const n=Object.keys(faites(d)).length;return {n,t:n===d.n?`Les ${d.n} phrases sont faites`:`${n} phrase${n>1?'s':''} faite${n>1?'s':''} sur ${d.n}`}};
+async function chargerDictees(){
+  if(DI&&Date.now()-diVu<60000)return;
+  try{const b=await fetch('dictees/dictees.bin',{cache:'no-cache'});if(!b.ok)throw new Error('réseau '+b.status);
+    DI=JSON.parse(new TextDecoder().decode(await ouvrir(cle,new Uint8Array(await b.arrayBuffer())))).dictees;diVu=Date.now()}
+  catch(e){if(!DI)throw e}
+}
+const ligne=(d,p,k)=>{const q=faites(d)[k],v=q||montree===d.id+k;return `<label><input type="checkbox" data-k="${k}" aria-label="Phrase ${k} faite"${q?' checked':''}></label><span class="n">${k}</span><button type="button" data-k="${k}"${v?'':' class="cachee"'}>${v?p:'Voir la phrase'}</button>${q?`<small>Faite le ${frDate(q)}</small>`:''}`};
+const phraseN=(d,k)=>d.seances.flatMap(s=>s.phrases)[k-1];
+function teteDictee(d){const c=compte(d);$('subd').textContent=c.t;$('jauged').firstElementChild.style.width=c.n/d.n*100+'%'}
+async function rendreDictees(cible){
+  if(vue.startsWith('étagère'))defile[vue]=scrollY;
+  const memeVue=vue===cible;
+  H=null;$('page').innerHTML='';$('lecture').hidden=$('biblio').hidden=true;$('dictees').hidden=false;
+  document.documentElement.style.setProperty('--col','#5b2a9d');
+  if(!memeVue){montree='';$('titred').textContent='Dictées';$('subd').textContent='';$('listed').innerHTML='';$('jauged').hidden=true;$('retourd').href='#accueil';$('retourd').textContent='← Toute la bibliothèque'}
+  vue=cible;
+  try{if(!DI)dire('Un instant…');await chargerDictees();dire('')}
+  catch(e){dire('Les dictées ne s’ouvrent pas : vérifiez la connexion, puis réessayez.');return}
+  if(location.hash.slice(1)!==cible)return;
+  try{coches=JSON.parse(mem.lire('bibli-dictees')||'{}')}catch(e){coches={}}
+  const d=DI.find(x=>x.id===cible);
+  $('jauged').hidden=!d;
+  if(!d){
+    $('titred').textContent='Dictées';$('subd').textContent='Pour les parents';
+    $('listed').innerHTML=DI.map(x=>{const c=compte(x);return `<a class="dictee" href="#${x.id}"><b class="nomd">${x.titre}</b><span>${clair(x.date)} · ${c.t}</span><div class="jauge"><i style="width:${c.n/x.n*100}%"></i></div></a>`}).join('');
+  }else{
+    $('retourd').href='#dictees';$('retourd').textContent='← Toutes les dictées';$('titred').innerHTML=d.titre;teteDictee(d);
+    let k=0;
+    $('listed').innerHTML=d.seances.map(s=>`<h2>${s.titre}</h2><ul class="ph">${s.phrases.map(p=>`<li>${ligne(d,p,++k)}</li>`).join('')}</ul>`).join('')+
+      (d.surveiller.length||d.note?`<details><summary>À surveiller en corrigeant</summary><ul>${d.surveiller.map(x=>`<li>${x}</li>`).join('')}</ul>${d.note?`<p>${d.note}</p>`:''}</details>`:'');
+  }
+  if(!memeVue)scrollTo(0,0);
+}
+const majLigne=(d,k,sel)=>{const li=$('listed').querySelector(`button[data-k="${k}"]`)?.closest('li');if(!li)return;li.innerHTML=ligne(d,phraseN(d,k),k);if(sel)li.querySelector(sel).focus({preventScroll:true})};
+$('listed').addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-k]'),d=DI&&DI.find(x=>x.id===vue);if(!b||!d||faites(d)[b.dataset.k])return;
+  const k=b.dataset.k,avant=montree.startsWith(d.id)?montree.slice(d.id.length):'';
+  montree=avant===k?'':d.id+k;if(avant&&avant!==k)majLigne(d,avant);majLigne(d,k,'button');
+});
+$('listed').addEventListener('change',ev=>{
+  const c=ev.target,d=DI&&DI.find(x=>x.id===vue);if(!d||!c.dataset.k)return;
+  const k=c.dataset.k,f=faites(d);if(c.checked)f[k]=jour();else delete f[k];
+  if(!mem.ecrire('bibli-dictees',JSON.stringify(coches)))dire('Cet appareil refuse d’enregistrer les coches (navigation privée ?).');
+  majLigne(d,k,'input');teteDictee(d);
+});
 async function rendre(haut=true){
+  const cible=location.hash.slice(1);if(cible==='dictees'||cible.startsWith('dictee-'))return rendreDictees(cible);
+  if(!$('dictees').hidden){$('dictees').hidden=true;$('listed').innerHTML='';dire('')}
   const [id,j]=location.hash.slice(1).split('--'),m=C.histoires.find(x=>x.id===id);
   if(!vue||!H)defile[vue]=scrollY;
   if(!m){
