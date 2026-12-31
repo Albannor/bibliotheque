@@ -105,8 +105,7 @@ header .jauge{max-width:420px;background:rgb(255 255 255/.28);margin:8px 0 0}hea
 .ph li{display:grid;grid-template-columns:44px 34px minmax(0,1fr);align-items:start;gap:0 6px;padding:6px 0;border-bottom:1.5px solid var(--line)}
 .ph label{display:grid;place-items:center;width:44px;height:48px;cursor:pointer}.ph input{width:28px;height:28px;margin:0;accent-color:var(--col)}
 .ph .n{line-height:48px;text-align:center;color:var(--red);font-weight:700}
-.ph button{width:100%;min-height:48px;padding:8px 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:21px/1.45 'Andika',sans-serif;text-align:left;cursor:pointer}
-.ph button.cachee{background:var(--card);color:var(--soft);font:500 17px 'Fredoka',sans-serif}
+.ph label.p{display:block;width:auto;height:auto;min-height:48px;padding:8px 10px;font-size:21px;line-height:1.45}
 .ph small{grid-column:3;padding:0 10px 4px;font-size:15px;color:var(--soft)}
 #listed details{margin-top:30px;background:var(--card);border-radius:18px;padding:8px 22px}#listed summary{min-height:48px;display:flex;align-items:center;font:500 19px 'Fredoka',sans-serif;cursor:pointer}#listed details li{margin:6px 0}
 </style>
@@ -206,8 +205,8 @@ const BTN=(k,s)=>`<button class="lu" id="lu" type="button" data-k="${k}" data-s=
 const PIC=x=>`<div class="pic">${x.img?`<img src="${x.img}" alt="${x.alt.replace(/"/g,'&quot;')}">`:'<div class="todo">L’illustration arrive bientôt</div>'}</div>`;
 const RECIT=x=>`<h2>${x.titre}</h2><div class="histoire">${x.phrases.map(p=>`<p>${p}</p>`).join('')}</div>`;
 const ADULTE=x=>`<section class="adulte" aria-label="Pour l'adulte"><h3>Pour l'adulte : je pose les questions, elle répond à voix haute</h3><ol>${x.questions.map((q,k)=>`<li>${q}<span class="rep" hidden>${x.reponses[k]}</span></li>`).join('')}</ol><button class="btn" id="rep" type="button">Voir les réponses</button></section>`;
-/* Dictées (pour les parents) : phrases masquées, coches gardées sur l'appareil */
-let DI=null,diVu=0,coches={},montree='';
+/* Dictées (pour les parents) : coches gardées sur l'appareil */
+let DI=null,diVu=0,coches={};
 const frDate=d=>d.split('-').reverse().join('/');
 const faites=d=>coches[d.id]||(coches[d.id]={...d.faites});
 const compte=d=>{const n=Object.keys(faites(d)).length;return {n,t:n===d.n?`Les ${d.n} phrases sont faites`:`${n} phrase${n>1?'s':''} faite${n>1?'s':''} sur ${d.n}`}};
@@ -217,7 +216,7 @@ async function chargerDictees(){
     DI=JSON.parse(new TextDecoder().decode(await ouvrir(cle,new Uint8Array(await b.arrayBuffer())))).dictees;diVu=Date.now()}
   catch(e){if(!DI)throw e}
 }
-const ligne=(d,p,k)=>{const q=faites(d)[k],v=q||montree===d.id+k;return `<label><input type="checkbox" data-k="${k}" aria-label="Phrase ${k} faite"${q?' checked':''}></label><span class="n">${k}</span><button type="button" data-k="${k}"${v?'':' class="cachee"'}>${v?p:'Voir la phrase'}</button>${q?`<small>Faite le ${frDate(q)}</small>`:''}`};
+const ligne=(d,p,k)=>{const q=faites(d)[k];return `<label><input type="checkbox" id="ph${k}" data-k="${k}" aria-label="Phrase ${k} faite"${q?' checked':''}></label><span class="n">${k}</span><label class="p" for="ph${k}">${p}</label>${q?`<small>Faite le ${frDate(q)}</small>`:''}`};
 const phraseN=(d,k)=>d.seances.flatMap(s=>s.phrases)[k-1];
 function teteDictee(d){const c=compte(d);$('subd').textContent=c.t;$('jauged').firstElementChild.style.width=c.n/d.n*100+'%'}
 async function rendreDictees(cible){
@@ -225,7 +224,7 @@ async function rendreDictees(cible){
   const memeVue=vue===cible;
   H=null;$('page').innerHTML='';$('lecture').hidden=$('biblio').hidden=true;$('dictees').hidden=false;
   document.documentElement.style.setProperty('--col','#5b2a9d');
-  if(!memeVue){montree='';$('titred').textContent='Dictées';$('subd').textContent='';$('listed').innerHTML='';$('jauged').hidden=true;$('retourd').href='#accueil';$('retourd').textContent='← Toute la bibliothèque'}
+  if(!memeVue){$('titred').textContent='Dictées';$('subd').textContent='';$('listed').innerHTML='';$('jauged').hidden=true;$('retourd').href='#accueil';$('retourd').textContent='← Toute la bibliothèque'}
   vue=cible;
   try{if(!DI)dire('Un instant…');await chargerDictees();dire('')}
   catch(e){dire('Les dictées ne s’ouvrent pas : vérifiez la connexion, puis réessayez.');return}
@@ -244,12 +243,7 @@ async function rendreDictees(cible){
   }
   if(!memeVue)scrollTo(0,0);
 }
-const majLigne=(d,k,sel)=>{const li=$('listed').querySelector(`button[data-k="${k}"]`)?.closest('li');if(!li)return;li.innerHTML=ligne(d,phraseN(d,k),k);if(sel)li.querySelector(sel).focus({preventScroll:true})};
-$('listed').addEventListener('click',ev=>{
-  const b=ev.target.closest('button[data-k]'),d=DI&&DI.find(x=>x.id===vue);if(!b||!d||faites(d)[b.dataset.k])return;
-  const k=b.dataset.k,avant=montree.startsWith(d.id)?montree.slice(d.id.length):'';
-  montree=avant===k?'':d.id+k;if(avant&&avant!==k)majLigne(d,avant);majLigne(d,k,'button');
-});
+const majLigne=(d,k,sel)=>{const li=$('listed').querySelector(`input[data-k="${k}"]`)?.closest('li');if(!li)return;li.innerHTML=ligne(d,phraseN(d,k),k);if(sel)li.querySelector(sel).focus({preventScroll:true})};
 $('listed').addEventListener('change',ev=>{
   const c=ev.target,d=DI&&DI.find(x=>x.id===vue);if(!d||!c.dataset.k)return;
   const k=c.dataset.k,f=faites(d);if(c.checked)f[k]=jour();else delete f[k];
